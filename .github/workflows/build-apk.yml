@@ -16,9 +16,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Public.zip
+      - name: Extract public.zip
         run: |
-          ZIP_FILE="Public.zip"
+          ZIP_FILE="public.zip"
           if [ -f "$ZIP_FILE" ]; then
             unzip -o "$ZIP_FILE"
             rm -f "$ZIP_FILE"
