@@ -8,10 +8,28 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract Public.zip
+        run: |
+          ZIP_FILE="Public.zip"
+          if [ -f "$ZIP_FILE" ]; then
+            unzip -o "$ZIP_FILE"
+            rm -f "$ZIP_FILE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .
+            if ! git diff --staged --quiet; then
+              git commit -m "Extract $ZIP_FILE and remove archive"
+              git push
+            fi
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
